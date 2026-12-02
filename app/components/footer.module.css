@@ -1,6 +1,26 @@
 .craft {
   background-color: #323c45;
+  --color-primary: #f7f7f7;
   --color-secondary: #bfccd7;
 }
 
-.craft :global(.footer-heading) { opacity: 1; }
+.craft :global(.footer-heading) {
+  opacity: 1;
+}
+
+.credit {
+  font-family: var(--font-Alte-Haas-Grotesk);
+  font-size: 10px;
+  letter-spacing: 0;
+}
+
+.location {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  color: var(--color-primary);
+  font-family: var(--font-dm-mono);
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}

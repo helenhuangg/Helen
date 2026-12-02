@@ -102,7 +102,7 @@ export default function BulldogDispatch() {
 
       <div
         ref={contentRef}
-        className="flex flex-col gap-[10px] items-start p-[10px] px-6 lg:pl-[calc(6vw+10rem+0.75rem)] lg:pr-[6vw]"
+        className="flex flex-col gap-[10px] items-start p-[10px] px-[var(--site-gutter)] lg:pl-[calc(var(--site-gutter)+10rem+0.75rem)]"
       >
         <WorkHeader
           subtitle="RICHARDS HIGH SCHOOL"

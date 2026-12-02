@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import styles from "./footer.module.css";
 
@@ -16,20 +17,44 @@ const SAY_HI_LINKS = [
   { label: "Resume", href: "/Helen_Huang_Resume.pdf" },
 ];
 
-const LAST_UPDATED = "9/25/2026";
+const newHavenTime = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/New_York",
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  timeZoneName: "short",
+});
 
-export default function Footer() {
-  const craft = usePathname() === "/fun";
+function FooterDetails() {
+  const [time, setTime] = useState("");
+
+  useEffect(() => {
+    const update = () => setTime(newHavenTime.format(new Date()));
+    update();
+    const clock = window.setInterval(update, 1000);
+    return () => window.clearInterval(clock);
+  }, []);
 
   return (
-    <footer className={`relative w-full overflow-hidden px-6 pb-9 pt-[110px] lg:px-[min(215px,15vw)] ${craft ? styles.craft : ""}`}>
-      {!craft && <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-[-10%] bottom-0 h-[280px] bg-[#b3bfcb] blur-[48px]"
-      />}
+    <div className="flex flex-col gap-2">
+      <p className={styles.location}>New Haven{time && <time>{time}</time>}</p>
+      <p className={styles.credit}>
+        © 2026 Helen Huang · Last updated{" "}
+        <time dateTime="2026-12-02">12/2/2026</time>
+      </p>
+    </div>
+  );
+}
 
-      <div className="relative flex flex-col gap-16 sm:flex-row sm:items-start sm:justify-between">
-        <p className="footer-tagline">Continue making for what feels right.</p>
+export default function Footer() {
+  const pathname = usePathname();
+  const craft = pathname === "/fun";
+  return (
+    <footer
+      className={`relative w-full overflow-hidden px-[var(--site-gutter)] py-9 ${craft ? styles.craft : ""}`}
+    >
+      <div className="relative flex flex-col gap-10 sm:flex-row sm:items-start sm:justify-between">
+        <FooterDetails />
 
         <div className="flex gap-[69px]">
           <div>
@@ -63,13 +88,6 @@ export default function Footer() {
             </ul>
           </div>
         </div>
-      </div>
-
-      <div className="relative mt-16 flex flex-col gap-3 sm:mt-24 sm:flex-row sm:items-end sm:justify-between">
-        <p className="footer-meta">
-          © 2026 Helen Huang, last updated: {LAST_UPDATED}
-        </p>
-        <p className="footer-meta">made with lots of thoughts & matchas</p>
       </div>
     </footer>
   );

@@ -144,7 +144,7 @@ export default function About() {
   return (
     <div
       ref={containerRef}
-      className="w-full px-4 lg:px-[6vw] pt-[calc(5rem+5vh)] pb-[12vh]"
+      className="w-full px-[var(--site-gutter)] pt-[calc(5rem+5vh)] pb-[12vh]"
     >
       <div className="flex flex-col items-center gap-[10px] text-center">
         <h1 className="about-heading">About Me</h1>

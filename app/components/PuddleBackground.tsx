@@ -43,7 +43,13 @@ export default function PuddleBackground() {
       const onPointer = (event: PointerEvent) => {
         if (!interactive.matches || event.button !== 0) return;
         const rect = puddle.getBoundingClientRect();
-        if (rect.width === 0 || rect.height === 0) return;
+        if (
+          event.clientX < rect.left ||
+          event.clientX >= rect.right ||
+          event.clientY < rect.top ||
+          event.clientY >= rect.bottom
+        )
+          return;
         puddle.drop(
           (event.clientX - rect.left) / rect.width,
           (event.clientY - rect.top) / rect.height,

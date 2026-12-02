@@ -46,23 +46,6 @@
   transform: translateX(24px);
 }
 
-@media (min-width: 1024px) {
-  .dash {
-    left: auto;
-    right: 0;
-  }
-
-  .dash svg {
-    transform: scaleX(-1);
-    transform-origin: center;
-  }
-
-  .link:hover .label,
-  .link:focus-visible .label {
-    transform: translateX(-24px);
-  }
-}
-
 .arrow {
   position: relative;
   display: inline-block;
@@ -118,13 +101,6 @@
   .link:hover .label,
   .link:focus-visible .label {
     transform: translateX(24px);
-  }
-
-  @media (min-width: 1024px) {
-    .link:hover .label,
-    .link:focus-visible .label {
-      transform: translateX(-24px);
-    }
   }
 
   .link:hover .arrowOut,

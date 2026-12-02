@@ -1,7 +1,7 @@
 .page { color: var(--color-primary); font-family: var(--font-Alte-Haas-Grotesk); padding-top: 64px; }
 .cover { width: 100%; aspect-ratio: 1440 / 523; overflow: hidden; }
 .cover img { width: 100%; height: 100%; object-fit: cover; }
-.body { position: relative; padding: 52px 24px 100px; }
+.body { position: relative; padding: 52px var(--site-gutter) 100px; }
 .content { max-width: 840px; margin: auto; }
 .content h1, .section h2, .section h3, .feature figcaption { font-family: var(--font-eb-garamond); font-weight: 400; line-height: 1.14; }
 .content h1 { font-size: clamp(36px, 4vw, 48px); letter-spacing: -.05em; text-align: center; }

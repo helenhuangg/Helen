@@ -20,6 +20,7 @@
 }
 
 :root {
+  --site-gutter: 24px;
   --color-primary: #323c45;
   --color-secondary: #6b757f;
   --color-accent: #778ba4;
@@ -29,6 +30,12 @@
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 16px;
+}
+
+@media (width <= 760px) {
+  :root {
+    --site-gutter: 18px;
+  }
 }
 
 /* --- BASE: bare HTML elements, no classes ---- */
@@ -219,7 +226,7 @@
 .hero-bio {
   color: var(--color-secondary);
   font-family: var(--font-Alte-Haas-Grotesk);
-  font-size: 14px;
+  font-size: 13px;
   font-style: normal;
   font-weight: 400;
   line-height: 1.45;
@@ -352,27 +359,10 @@
     "dlig" 1;
 }
 
-.home-card-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  padding: 2px 6px;
-  background-color: var(--color-highlight);
-  color: #f7f7f7;
-  font-family: var(--font-dm-mono);
-  font-size: 11px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: normal;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
 .home-card-copy {
   color: var(--color-secondary);
   font-family: var(--font-Alte-Haas-Grotesk);
-  font-size: 13px;
+  font-size: 12px;
   font-style: normal;
   font-weight: 400;
   line-height: 1.45;
@@ -714,4 +704,60 @@ header[data-craft="true"] {
   --color-highlight: #41505d;
   --color-primary: #f7f7f7;
   background-color: rgb(50 60 69 / 95%);
+}
+
+/* The homepage uses native scrolling so the intro can stay beside the work. */
+#smooth-wrapper:has(.home-layout) {
+  --home-top: 104px;
+  --home-project-gap: 12px;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+.home-layout {
+  display: grid;
+  min-height: 100dvh;
+  align-content: start;
+  gap: 36px;
+  padding: var(--home-top) var(--site-gutter) 48px;
+}
+
+.home-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.home-work {
+  display: grid;
+  align-items: start;
+  gap: 28px var(--home-project-gap);
+  min-width: 0;
+}
+
+@media (width > 560px) and (orientation: portrait),
+  (width > 560px) and (width <= 760px),
+  (min-width: 1200px) {
+  .home-work {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width > 760px) and (orientation: landscape) {
+  #smooth-wrapper:has(.home-layout) {
+    --home-column-gap: clamp(24px, 3vw, 48px);
+  }
+
+  .home-layout {
+    grid-template-columns:
+      min(300px, calc((100% - var(--home-column-gap) - var(--home-project-gap)) / 3))
+      minmax(0, 1fr);
+    gap: var(--home-column-gap);
+  }
+
+  .home-sidebar {
+    align-self: start;
+    position: sticky;
+    top: var(--home-top);
+  }
 }

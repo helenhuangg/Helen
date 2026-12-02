@@ -13,7 +13,7 @@ export default function SmoothScroll() {
 
   useEffect(() => {
     const isMobile = window.matchMedia("(max-width: 1023px)").matches;
-    if (isMobile) return;
+    if (isMobile || pathname === "/") return;
 
     const smoother = ScrollSmoother.create({
       wrapper: "#smooth-wrapper",
@@ -24,7 +24,7 @@ export default function SmoothScroll() {
     });
 
     return () => smoother.kill();
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     if (pathname === "/") return;

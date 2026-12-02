@@ -7,7 +7,6 @@ import styles from "./ProjectCard.module.css";
 type Project = {
   title: string;
   description: string;
-  badge: string;
   image?: string;
   hoverImage?: string;
   href: string;
@@ -18,7 +17,6 @@ type Project = {
 const ProjectCard = ({
   title,
   description,
-  badge,
   image,
   hoverImage,
   href,
@@ -80,10 +78,7 @@ const ProjectCard = ({
         )}
       </div>
 
-      <div className="flex w-full items-center justify-between gap-3">
-        <h3 className="home-card-title min-w-0">{title}</h3>
-        <span className="home-card-badge">{badge}</span>
-      </div>
+      <h3 className="home-card-title">{title}</h3>
       <p className="home-card-copy">{description}</p>
     </>
   );
