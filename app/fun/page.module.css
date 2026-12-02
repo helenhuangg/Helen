@@ -9,22 +9,6 @@
   font-family: var(--font-Alte-Haas-Grotesk);
 }
 
-.intro {
-  margin-bottom: 28px;
-}
-
-.intro h1 {
-  font: 400 clamp(38px, 4vw, 58px)/1 var(--font-eb-garamond);
-  letter-spacing: -0.04em;
-}
-
-.intro p {
-  margin-top: 8px;
-  color: var(--craft-muted);
-  font-size: 14px;
-  line-height: 1.4;
-}
-
 .filters {
   display: flex;
   flex-wrap: wrap;
@@ -33,17 +17,38 @@
 }
 
 .filters button {
+  position: relative;
   padding: 6px 10px;
-  border: 1px solid transparent;
   border-radius: 4px;
   color: var(--craft-muted);
   font-size: 13px;
   cursor: pointer;
 }
 
-.filters button:hover {
-  color: var(--craft-ink);
-  border-color: #748698;
+.filters button span {
+  display: block;
+  transition: transform 220ms ease;
+}
+
+.filters button::after {
+  position: absolute;
+  inset: -3px;
+  border: 1px dotted var(--craft-muted);
+  border-radius: 7px;
+  content: "";
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 220ms ease, transform 220ms ease;
+  pointer-events: none;
+}
+
+.filters button:is(:hover, :focus-visible)::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.filters button:is(:hover, :focus-visible) span {
+  transform: translateY(-2px);
 }
 
 .filters button[aria-pressed="true"] {
@@ -100,7 +105,6 @@
   position: relative;
   overflow: hidden;
   background: #41505d;
-  border-radius: 4px;
 }
 
 .media[data-video="true"],
@@ -133,8 +137,8 @@
 
 .caption {
   display: grid;
-  gap: 3px;
-  margin-top: 8px;
+  gap: 6px;
+  padding-block: 14px 6px;
 }
 
 .caption h3 {
@@ -146,6 +150,7 @@
 .caption > span {
   color: var(--craft-muted);
   font: 11px/1.4 var(--font-dm-mono);
+  text-transform: uppercase;
 }
 
 .cardTitle {
@@ -163,8 +168,24 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cardTitle {
+  .cardTitle,
+  .filters button::after {
     transition: none;
+  }
+
+  .filters button:is(:hover, :focus-visible) span {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card .media,
+  .card .caption {
+    transition: transform 220ms ease;
+  }
+
+  .card:is(:hover, :focus-within) :is(.media, .caption) {
+    transform: translateY(-3px);
   }
 }
 

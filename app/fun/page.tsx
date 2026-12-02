@@ -571,10 +571,7 @@ export default function CraftPage() {
 
   return (
     <main className={styles.page}>
-      <div className={styles.intro}>
-        <h1>Crafts</h1>
-        <p>designs i make for my beloved school orgs, friends, and myself</p>
-      </div>
+      <h1 className="sr-only">Crafts</h1>
       <div className={styles.filters} role="group" aria-label="Filter crafts">
         {[{ id: "all", title: "All" }, ...collections].map(({ id, title }) => (
           <button
@@ -583,7 +580,7 @@ export default function CraftPage() {
             aria-pressed={filter === id}
             onClick={() => setFilter(id)}
           >
-            {title}
+            <span>{title}</span>
           </button>
         ))}
       </div>
