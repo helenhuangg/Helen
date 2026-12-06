@@ -25,7 +25,7 @@
   --color-secondary: #6b757f;
   --color-accent: #778ba4;
   --color-highlight: #b3bfcb;
-  --color-background: #f7f7f7;
+  --color-background: #FDFDFC;
 
   --radius-sm: 4px;
   --radius-md: 8px;
@@ -50,7 +50,7 @@
   }
 
   p {
-    font-family: var(--font-Alte-Haas-Grotesk);
+    font-family: var(--font-abc-diatype);
     font-size: 16px;
     font-style: normal;
     font-weight: 400;
@@ -116,13 +116,13 @@
 }
 
 .work-section#reflection .subheadline2 {
-  font-family: var(--font-Alte-Haas-Grotesk);
+  font-family: var(--font-abc-diatype);
   letter-spacing: -0.8px;
   line-height: normal;
 }
 
 .subheadline {
-  font-family: var(--font-Alte-Haas-Grotesk);
+  font-family: var(--font-abc-diatype);
   font-size: 20px;
   font-style: normal;
   font-weight: 500;
@@ -131,7 +131,7 @@
 }
 
 .subheadline2 {
-  font-family: var(--font-Alte-Haas-Grotesk);
+  font-family: var(--font-abc-diatype);
   font-size: 16px;
   font-style: normal;
   font-weight: 700;
@@ -215,7 +215,7 @@
 
 .caption-2 {
   color: var(--color-primary);
-  font-family: var(--font-Alte-Haas-Grotesk);
+  font-family: var(--font-abc-diatype);
   font-size: 16px;
   font-style: normal;
   font-weight: 400;
@@ -225,12 +225,16 @@
 
 .hero-bio {
   color: var(--color-secondary);
-  font-family: var(--font-Alte-Haas-Grotesk);
-  font-size: 13px;
+  font-family: var(--font-abc-diatype);
+  font-size: 16px;
   font-style: normal;
   font-weight: 400;
   line-height: 1.45;
   letter-spacing: -0.28px;
+}
+
+.hero-bio-name {
+  color: #1A2D3E;
 }
 
 .hero-bio-em {
@@ -257,7 +261,7 @@
   display: inline-flex;
   align-items: center;
   color: var(--color-secondary);
-  font-family: var(--font-Alte-Haas-Grotesk);
+  font-family: var(--font-abc-diatype);
   font-size: 14px;
   font-style: normal;
   font-weight: 400;
@@ -276,7 +280,7 @@
   gap: 16px;
   cursor: pointer;
   color: var(--color-primary);
-  font-family: var(--font-Alte-Haas-Grotesk);
+  font-family: var(--font-abc-diatype);
   font-size: 17.803px;
   font-style: normal;
   font-weight: 400;
@@ -361,8 +365,8 @@
 
 .home-card-copy {
   color: var(--color-secondary);
-  font-family: var(--font-Alte-Haas-Grotesk);
-  font-size: 12px;
+  font-family: var(--font-abc-diatype);
+  font-size: 14px;
   font-style: normal;
   font-weight: 400;
   line-height: 1.45;
@@ -474,7 +478,7 @@
 
 .about-lede {
   color: var(--color-secondary);
-  font-family: var(--font-Alte-Haas-Grotesk);
+  font-family: var(--font-abc-diatype);
   font-size: 14px;
   font-style: normal;
   font-weight: 400;
@@ -494,7 +498,7 @@
 
 .about-photo-caption {
   color: var(--color-secondary);
-  font-family: var(--font-Alte-Haas-Grotesk);
+  font-family: var(--font-abc-diatype);
   font-size: 14px;
   font-style: normal;
   font-weight: 400;
@@ -517,7 +521,7 @@
 .about-body,
 .about-note {
   color: var(--color-primary);
-  font-family: var(--font-Alte-Haas-Grotesk);
+  font-family: var(--font-abc-diatype);
   font-size: 14px;
   font-style: normal;
   font-weight: 400;
@@ -540,7 +544,7 @@
 
 .about-org-role {
   color: var(--color-secondary);
-  font-family: var(--font-Alte-Haas-Grotesk);
+  font-family: var(--font-abc-diatype);
   font-size: 14px;
   font-style: normal;
   font-weight: 400;
@@ -573,7 +577,7 @@
 }
 
 .footer-heading {
-  font-family: var(--font-Alte-Haas-Grotesk);
+  font-family: var(--font-abc-diatype);
   font-size: 12px;
   font-style: normal;
   font-weight: 400;
@@ -646,7 +650,7 @@
 
 .cardDescription {
   color: var(--color-secondary);
-  font-family: var(--font-Alte-Haas-Grotesk);
+  font-family: var(--font-abc-diatype);
   font-size: 15px;
   font-style: normal;
   font-weight: 400;

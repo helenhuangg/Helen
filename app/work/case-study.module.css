@@ -1,6 +1,20 @@
-.page { color: var(--color-primary); font-family: var(--font-Alte-Haas-Grotesk); padding-top: 64px; }
+.page { color: var(--color-primary); font-family: var(--font-abc-diatype); padding-top: 64px; }
 .cover { width: 100%; aspect-ratio: 1440 / 523; overflow: hidden; }
 .cover img { width: 100%; height: 100%; object-fit: cover; }
+.rotatedCover {
+  position: relative;
+  container-type: size;
+}
+.rotatedCover img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100cqh;
+  max-width: none;
+  height: 100cqw;
+  translate: -50% -50%;
+  rotate: 90deg;
+}
 .body { position: relative; padding: 52px var(--site-gutter) 100px; }
 .content { max-width: 840px; margin: auto; }
 .content h1, .section h2, .section h3, .mockup figcaption { font-family: var(--font-eb-garamond); font-weight: 400; line-height: 1.14; }
@@ -64,7 +78,7 @@
 }
 
 /* Keep the reading outline outside the smooth-scrolling content. */
-.sidebar { position: fixed; top: 120px; left: max(24px, 3.7vw); z-index: 40; font: 14px/1.5 var(--font-Alte-Haas-Grotesk); }
+.sidebar { position: fixed; top: 120px; left: max(24px, 3.7vw); z-index: 40; font: 14px/1.5 var(--font-abc-diatype); }
 .sidebar nav { margin-top: 36px; gap: 5px; font-size: 12px; }
 .mobileSidebar { display: none; }
 .back { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; text-transform: none; }
@@ -76,7 +90,7 @@
 .sidebar nav a:is(:hover,:focus-visible,[aria-current]) .navDash path { stroke-dashoffset: 0; }
 .sidebar nav a:is(:hover,:focus-visible,[aria-current]) span { transform: translateX(22px); }
 .content h1 { font-size: clamp(36px, 4vw, 48px); }
-.summary > p:not(.label), .section p:not(.label), .section li { font-family: var(--font-Alte-Haas-Grotesk); font-size: 14px; line-height: 1.5; letter-spacing: 0; color: var(--color-primary); }
+.summary > p:not(.label), .section p:not(.label), .section li { font-family: var(--font-abc-diatype); font-size: 14px; line-height: 1.5; letter-spacing: 0; color: var(--color-primary); }
 .gallery { background: #304353; border: 1px solid #778ba4; padding: 24px; border-radius: 4px; }
 .gallery .filters button { color: #f7f7f7; border-color: #b3bfcb; }
 .gallery .filters button[aria-pressed="true"], .gallery .filters button:hover { background: #f7f7f7; color: #304353; }
@@ -175,7 +189,7 @@
 .principleIcon { display: block; margin: 0 auto 12px; }
 .principles li h3 {
   margin-bottom: 12px;
-  font-family: var(--font-Alte-Haas-Grotesk);
+  font-family: var(--font-abc-diatype);
   font-size: 16px;
   font-weight: 700;
   letter-spacing: -.03em;
@@ -184,19 +198,12 @@
   .section .principles { grid-template-columns: 1fr; }
 }
 
-.rotatedCover {
-  position: relative;
-  container-type: size;
-}
-.rotatedCover img {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 100cqh;
-  max-width: none;
-  height: 100cqw;
-  translate: -50% -50%;
-  rotate: 90deg;
+@font-face {
+  font-family: "Big Caslon Preview";
+  src: local("Big Caslon"), url("/fonts/big-caslon-preview.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
 }
 
 .section blockquote.uprightQuote {

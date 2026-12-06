@@ -50,20 +50,20 @@ const retrogression = localFont({
   variable: "--font-retrogression",
 });
 
-const alteHaasGrotesk = localFont({
+const abcDiatype = localFont({
   src: [
     {
-      path: "./fonts/AlteHaasGroteskRegular.ttf",
+      path: "./fonts/ABCDiatypeTrial-Regular.otf",
       weight: "400",
       style: "normal",
     },
     {
-      path: "./fonts/AlteHaasGroteskBold.ttf",
+      path: "./fonts/ABCDiatypeTrial-Bold.otf",
       weight: "700",
       style: "normal",
     },
   ],
-  variable: "--font-Alte-Haas-Grotesk",
+  variable: "--font-abc-diatype",
 });
 
 const adobeCaslonPro = localFont({
@@ -123,7 +123,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </Script>
       </head>
       <body
-        className={`${retrogression.variable} ${ebGaramond.variable} ${alteHaasGrotesk.variable} ${adobeCaslonPro.variable} ${zhiMangXing.variable} ${dmMono.variable} ${hwCigars.variable} ${imperialScript.variable} ${louize.variable}`}
+        className={`${retrogression.variable} ${ebGaramond.variable} ${abcDiatype.variable} ${adobeCaslonPro.variable} ${zhiMangXing.variable} ${dmMono.variable} ${hwCigars.variable} ${imperialScript.variable} ${louize.variable}`}
         style={{ margin: 0, height: "100%" }}
         suppressHydrationWarning
       >

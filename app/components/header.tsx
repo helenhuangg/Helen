@@ -24,7 +24,6 @@ const WORK_PAGES = [
   { href: "/work/yale-clubs", label: "YaleClubs" },
   { href: "/work/yhack", label: "YHack 2026" },
   { href: "/work/libra", label: "Libra" },
-  { href: "/work/adobe", label: "Adobe", ready: false },
 ] as const;
 
 const Header = () => {

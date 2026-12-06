@@ -36,7 +36,7 @@ function FooterDetails() {
   }, []);
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2 sm:self-end">
       <p className={styles.location}>New Haven{time && <time>{time}</time>}</p>
       <p className={styles.credit}>
         © 2026 Helen Huang · Last updated{" "}

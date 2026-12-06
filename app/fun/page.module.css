@@ -6,7 +6,7 @@
   padding: clamp(100px, 9vw, 146px) var(--site-gutter) 64px;
   background: var(--color-primary);
   color: var(--craft-ink);
-  font-family: var(--font-Alte-Haas-Grotesk);
+  font-family: var(--font-abc-diatype);
 }
 
 .filters {

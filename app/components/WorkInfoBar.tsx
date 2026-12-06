@@ -28,7 +28,7 @@ export default function WorkInfoBar({ items }: WorkInfoBarProps) {
           <p
             className="!text-[14px] tracking-[-0.7px] whitespace-pre-line"
             style={{
-              fontFamily: "var(--font-Alte-Haas-Grotesk)",
+              fontFamily: "var(--font-abc-diatype)",
               color: "var(--color-primary)",
             }}
           >

@@ -18,16 +18,17 @@ const projects = [
       "Helping Yale students go from discovering a club to showing up for their first meeting.",
     tags: ["Product"],
     image: "/images/yale-clubs.png",
-    href: "/work/yale-clubs",
     coverVideo: "/videos/yaleclubs-1500x1000.mp4",
+    href: "/work/yale-clubs",
     size: "large" as const,
   },
   {
     title: "YHack 2026",
-    description: "Designing a hackathon site worth falling for.",
+    description:
+      "A hackathon site worth falling for. Designed from scratch in five weeks for YHack 2026, which drew ~800 registrations.",
     tags: ["Product"],
     image: "/images/yhack1.png",
-    hoverImage: "/images/yhack2.png",
+    coverVideo: "/videos/yhack-1500x1000.mp4",
     href: "/work/yhack",
     size: "large" as const,
   },
@@ -37,17 +38,8 @@ const projects = [
       "What if your phone could show you how steady you are in real time?",
     tags: ["Product"],
     image: "/images/libra1.png",
-    hoverImage: "/images/libra_thumbnail.png",
+    coverVideo: "/videos/onboard.mp4",
     href: "/work/libra",
-    size: "small" as const,
-  },
-  {
-    title: "Adobe",
-    description: "Contract",
-    tags: ["Product"],
-    image: "/images/adobe.png",
-    href: "/work/adobe",
-    comingSoon: true,
     size: "small" as const,
   },
   {
@@ -124,32 +116,19 @@ const Home = () => {
     )
       return;
 
-    gsap.from(".project-card", {
-      opacity: 0,
-      y: 16,
-      duration: 0.55,
-      ease: "power3.out",
-      stagger: 0.1,
-      delay: 0.25,
-    });
-
-    gsap.from(".hero-signature", {
-      opacity: 0,
-      filter: "blur(8px)",
-      y: 20,
-      duration: 0.7,
-      ease: "power2.out",
-    });
-
-    gsap.from(".hero-fade", {
-      opacity: 0,
-      filter: "blur(4px)",
-      y: 16,
-      duration: 0.5,
-      delay: 0.45,
-      stagger: 0.12,
-      ease: "power2.out",
-    });
+    gsap
+      .timeline({ defaults: { duration: 0.45, ease: "power2.out" } })
+      .from(".hero-fade", {
+        opacity: 0,
+        filter: "blur(4px)",
+        y: 12,
+        stagger: 0.07,
+      })
+      .from(
+        ".project-card",
+        { opacity: 0, y: 12, stagger: 0.07 },
+        0.22,
+      );
   }, [loading]);
 
   return (
@@ -164,26 +143,23 @@ const Home = () => {
       )}
       {!loading && <PuddleBackground />}
       <main
-        className={`home-layout transition-opacity duration-500 ${loading ? "opacity-0" : "opacity-100"}`}
+        className={`home-layout transition-opacity duration-300 ${loading ? "opacity-0" : "opacity-100"}`}
         inert={loading}
       >
         <aside aria-label="About Helen Huang" className="home-sidebar">
           <div className="flex max-w-[380px] flex-col gap-4">
-            <img
-              src="/images/home/helen-signature.png"
-              alt="Helen Huang"
-              className="hero-signature h-auto w-full max-w-[280px]"
-            />
             <p className="hero-bio hero-fade">
-              is a product designer making everyday experiences feel welcoming
-              and easy to use, from thoughtful{" "}
+              <span className="hero-bio-name">Helen Huang</span> is a product
+              designer making everyday experiences feel welcoming and easy to
+              use, from thoughtful{" "}
               <span className="hero-bio-em">systems</span> to expressive,
               motion-driven <span className="hero-bio-em">interactions</span>.
             </p>
             <p className="hero-bio hero-fade">
-              Currently, studying computer science & design @{" "}
-              <span className="hero-bio-em-soft">Yale</span> and campus leader @{" "}
-              <span className="hero-bio-em">Figma</span>
+              Currently studying computer science & design @{" "}
+              <span className="hero-bio-em-soft">Yale</span>, a campus leader @{" "}
+              <span className="hero-bio-em">Figma</span>, and a student product
+              designer @ <span className="hero-bio-em">Adobe</span>.
             </p>
           </div>
 

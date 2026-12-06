@@ -83,7 +83,7 @@ export default function YHack() {
         </Section>
         <Section id="challenge" label="The Challenge" title="Bringing YHack Back">
           <p>YHack skipped 2025, so the 2026 site had to reintroduce it to students who hadn’t seen it before. The Love theme called for personality, hackers needed a quick path to apply, and we had only a few weeks.</p>
-          <blockquote><img src="/images/case-study/quote-rule.svg" alt="" />How might we bring YHack back with a story that draws people in without hiding what they came for?</blockquote>
+          <blockquote className={styles.uprightQuote}><img src="/images/case-study/quote-rule.svg" alt="" />How might we bring YHack back with a story that draws people in without hiding what they came for?</blockquote>
         </Section>
         <Section id="goal" label="Design Principles" title="Story First, Clarity Always">
           <p>Three rules guided every design decision.</p>

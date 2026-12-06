@@ -1,4 +1,4 @@
-.page { color: var(--color-primary); font-family: var(--font-Alte-Haas-Grotesk); padding-top: 64px; }
+.page { color: var(--color-primary); font-family: var(--font-abc-diatype); padding-top: 64px; }
 .cover { width: 100%; aspect-ratio: 1440 / 523; overflow: hidden; }
 .cover img { width: 100%; height: 100%; object-fit: cover; }
 .body { position: relative; padding: 52px var(--site-gutter) 100px; }
@@ -11,7 +11,7 @@
 .facts dd { font-size: 14px; line-height: 1.35; color: var(--color-secondary); white-space: pre-line; }
 .label { font-size: 12px; color: var(--color-secondary); }
 .summary { display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 110px; }
-.summary > p:not(.label), .section p:not(.label), .section li, .learning { font-family: var(--font-Alte-Haas-Grotesk); font-size: 14px; line-height: 1.5; letter-spacing: 0; color: var(--color-primary); }
+.summary > p:not(.label), .section p:not(.label), .section li, .learning { font-family: var(--font-abc-diatype); font-size: 14px; line-height: 1.5; letter-spacing: 0; color: var(--color-primary); }
 .ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 16px 0 32px; }
 .live { border: 1px dashed currentColor; border-radius: 8px; padding: 8px 21px; font-size: 14px; transition: background .2s, color .2s; }
 .live:hover { border-style: solid; border-color: transparent; background: var(--color-primary); color: var(--color-background); }
@@ -39,7 +39,7 @@
 .progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 10000; pointer-events: none; }
 .progress > div { width: 100%; height: 100%; background: var(--color-accent); transform: scaleX(0); transform-origin: left; }
 
-.sidebar { position: fixed; top: 120px; left: max(24px, 3.7vw); z-index: 40; font: 14px/1.5 var(--font-Alte-Haas-Grotesk); color: var(--color-secondary); }
+.sidebar { position: fixed; top: 120px; left: max(24px, 3.7vw); z-index: 40; font: 14px/1.5 var(--font-abc-diatype); color: var(--color-secondary); }
 .sidebar nav { margin-top: 36px; display: flex; flex-direction: column; gap: 5px; font-size: 12px; }
 .mobileSidebar { display: none; }
 .back { display: inline-flex; align-items: center; gap: 8px; font: 400 12px/1 var(--font-dm-mono); text-transform: uppercase; letter-spacing: .04em; padding: 8px 12px; border-radius: 2px; background: transparent; color: var(--color-secondary); transition: background .3s, color .3s; }

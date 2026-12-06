@@ -4,6 +4,9 @@
 
 .media {
   position: relative;
+  border-radius: 3px;
+  border: 1px solid
+    color-mix(in srgb, var(--color-highlight) 28%, var(--color-background));
 }
 
 .soonMedia::after {
