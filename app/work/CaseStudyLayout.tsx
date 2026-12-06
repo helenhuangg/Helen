@@ -5,6 +5,7 @@ import Link from "next/link";
 import { createPortal } from "react-dom";
 import { ScrollSmoother } from "gsap/ScrollSmoother";
 import useSfx from "@/app/components/useSfx";
+import ScrollableCover from "./ScrollableCover";
 import styles from "./case-study.module.css";
 
 export default function CaseStudyLayout({
@@ -12,7 +13,7 @@ export default function CaseStudyLayout({
   sections,
   children,
 }: {
-  cover: { src: string; alt: string };
+  cover: { src: string; alt: string; rotate?: boolean; preview?: { src: string; alt: string } };
   sections: { id: string; label: string }[];
   children: ReactNode;
 }) {
@@ -123,7 +124,13 @@ export default function CaseStudyLayout({
         {outline}
       </aside>), document.body)}
     {mounted && createPortal(<button ref={topRef} className={styles.toTop} type="button" aria-label="Back to top" onClick={backToTop}><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13V3M4 7L8 3L12 7" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" /></svg>Top</button>, document.body)}
-    <div className={styles.cover}><img src={cover.src} alt={cover.alt} /></div>
+    {cover.preview ? (
+      <ScrollableCover background={cover.src} preview={cover.preview} />
+    ) : (
+      <div className={cover.rotate ? `${styles.cover} ${styles.rotatedCover}` : styles.cover}>
+        <img src={cover.src} alt={cover.alt} />
+      </div>
+    )}
     <div className={styles.body}>
       <div className={styles.mobileSidebar}>{backLink}</div>
       <div className={styles.content}>

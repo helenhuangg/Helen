@@ -13,6 +13,16 @@ import PuddleBackground from "./components/PuddleBackground";
 
 const projects = [
   {
+    title: "YaleClubs",
+    description:
+      "Helping Yale students go from discovering a club to showing up for their first meeting.",
+    tags: ["Product"],
+    image: "/images/yale-clubs.png",
+    href: "/work/yale-clubs",
+    coverVideo: "/videos/yaleclubs-1500x1000.mp4",
+    size: "large" as const,
+  },
+  {
     title: "YHack 2026",
     description: "Designing a hackathon site worth falling for.",
     tags: ["Product"],
@@ -30,16 +40,6 @@ const projects = [
     hoverImage: "/images/libra_thumbnail.png",
     href: "/work/libra",
     size: "small" as const,
-  },
-  {
-    title: "YaleClubs",
-    description:
-      "Helping Yale students go from discovering a club to showing up for their first meeting.",
-    tags: ["Product"],
-    image: "/images/yale-clubs.png",
-    href: "/work/yale-clubs",
-    comingSoon: true,
-    size: "large" as const,
   },
   {
     title: "Adobe",
