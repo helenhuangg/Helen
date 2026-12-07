@@ -747,7 +747,7 @@ header[data-craft="true"] {
   }
 }
 
-@media (width > 760px) and (orientation: landscape) {
+@media (width > 760px) {
   #smooth-wrapper:has(.home-layout) {
     --home-column-gap: clamp(24px, 3vw, 48px);
   }
