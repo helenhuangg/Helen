@@ -739,9 +739,8 @@ header[data-craft="true"] {
   min-width: 0;
 }
 
-@media (min-width: 561px) and (orientation: portrait),
-  (min-width: 561px) and (max-width: 760px),
-  (min-width: 1200px) {
+@media (min-width: 561px) and (max-width: 760px) and (orientation: landscape),
+  (min-width: 1200px) and (orientation: landscape) {
   .home-work {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
