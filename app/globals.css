@@ -739,15 +739,15 @@ header[data-craft="true"] {
   min-width: 0;
 }
 
-@media (width > 560px) and (orientation: portrait),
-  (width > 560px) and (width <= 760px),
+@media (min-width: 561px) and (orientation: portrait),
+  (min-width: 561px) and (max-width: 760px),
   (min-width: 1200px) {
   .home-work {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (width > 760px) {
+@media (min-width: 761px) {
   #smooth-wrapper:has(.home-layout) {
     --home-column-gap: clamp(24px, 3vw, 48px);
   }
