@@ -43,6 +43,16 @@ const projects = [
     size: "small" as const,
   },
   {
+    title: "World Studios Yale",
+    description:
+      "I sketched how the World Studios Yale site would look and move, then designed the interactions, wrote the content, and built it from scratch.",
+    tags: ["Product"],
+    image: "/images/world-studios-yale.jpg",
+    coverVideo: "/videos/world-studios-yale.mp4",
+    href: "https://worldstudiosyale.com/",
+    size: "large" as const,
+  },
+  {
     title: "Bulldog Dispatch",
     description:
       "Motion brand identity and graphics for a high school broadcast.",

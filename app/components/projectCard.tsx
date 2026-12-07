@@ -25,6 +25,7 @@ const ProjectCard = ({
   index,
   comingSoon = false,
 }: Project) => {
+  const videoRef = useRef<HTMLVideoElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const defaultImgRef = useRef<HTMLImageElement>(null);
   const hoverImgRef = useRef<HTMLImageElement>(null);
@@ -39,6 +40,30 @@ const ProjectCard = ({
     reducedMotion.addEventListener("change", updatePlayback);
     return () => reducedMotion.removeEventListener("change", updatePlayback);
   }, [coverVideo]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!playCover || !video) return;
+
+    // Mobile browsers require the video to be muted before playback is requested.
+    video.defaultMuted = true;
+    video.muted = true;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        void video.play().catch(() => {
+          // Autoplay may still be blocked by browser or device settings.
+        });
+      } else {
+        video.pause();
+      }
+    });
+    observer.observe(video);
+
+    return () => {
+      observer.disconnect();
+      video.pause();
+    };
+  }, [coverVideo, playCover]);
 
   useEffect(() => {
     setIsMobile(window.matchMedia("(max-width: 1023px)").matches);
@@ -83,10 +108,11 @@ const ProjectCard = ({
       >
         {coverVideo && playCover ? (
           <video
+            ref={videoRef}
             className="h-full w-full object-cover"
             src={coverVideo}
             poster={image}
-            autoPlay
+            preload="metadata"
             muted
             loop
             playsInline
