@@ -30,6 +30,7 @@ const Header = () => {
   const showAnimRef = useRef<gsap.core.Tween | null>(null);
   const menuOpenRef = useRef(false);
   const pathname = usePathname();
+  const isMotion = pathname === "/motion";
   const playSelectSfx = useSfx("/audio/select.mp3");
   const [menuOpen, setMenuOpen] = useState(false);
   menuOpenRef.current = menuOpen;
@@ -107,9 +108,27 @@ const Header = () => {
     setMenuOpen((open) => !open);
   };
 
+  if (isMotion) {
+    return (
+      <header
+        data-craft="true"
+        className="fixed top-0 z-[10000] flex w-full items-center justify-between px-[var(--site-gutter)] py-[18px]"
+      >
+        <img src="/images/home/header-clover.svg" alt="Helen Huang" />
+        <MusicToggle />
+      </header>
+    );
+  }
+
   return (
     <>
-      <header data-craft={!menuOpen && pathname === "/fun" ? "true" : undefined} data-adaptive-contrast={!menuOpen && pathname.startsWith("/work/") ? "true" : undefined} className="fixed top-0 z-[10000] w-full px-[var(--site-gutter)] py-[18px]">
+      <header
+        data-craft={!menuOpen && pathname === "/fun" ? "true" : undefined}
+        data-adaptive-contrast={
+          !menuOpen && pathname.startsWith("/work/") ? "true" : undefined
+        }
+        className="fixed top-0 z-[10000] w-full px-[var(--site-gutter)] py-[18px]"
+      >
         <div className="flex items-center justify-between md:grid md:grid-cols-[1fr_auto_1fr]">
           <Link
             href="/"
@@ -154,10 +173,9 @@ const Header = () => {
           {NAV_LINKS.map((link) => {
             const isWorkLink = link.href === "/";
             const onWorkPage = pathname.startsWith("/work/");
-            const isCurrent =
-              isWorkLink
-                ? pathname === "/" || onWorkPage
-                : pathname === link.href;
+            const isCurrent = isWorkLink
+              ? pathname === "/" || onWorkPage
+              : pathname === link.href;
 
             if (isWorkLink && onWorkPage) {
               return (
@@ -192,9 +210,7 @@ const Header = () => {
                         <Link
                           key={project.href}
                           href={project.href}
-                          aria-current={
-                            isProjectCurrent ? "page" : undefined
-                          }
+                          aria-current={isProjectCurrent ? "page" : undefined}
                           className={styles.project}
                           onClick={handleNavClick(project.href)}
                           tabIndex={menuOpen ? 0 : -1}

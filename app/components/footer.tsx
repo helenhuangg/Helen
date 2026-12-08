@@ -48,7 +48,8 @@ function FooterDetails() {
 
 export default function Footer() {
   const pathname = usePathname();
-  const craft = pathname === "/fun";
+  const isMotion = pathname === "/motion";
+  const craft = pathname === "/fun" || isMotion;
   return (
     <footer
       className={`relative w-full overflow-hidden px-[var(--site-gutter)] py-9 ${craft ? styles.craft : ""}`}
@@ -56,38 +57,40 @@ export default function Footer() {
       <div className="relative flex flex-col gap-10 sm:flex-row sm:items-start sm:justify-between">
         <FooterDetails />
 
-        <div className="flex gap-[69px]">
-          <div>
-            <p className="footer-heading mb-[17px]">Garden</p>
-            <ul className="flex flex-col gap-[17px]">
-              {GARDEN_LINKS.map((link) => (
-                <li key={link.label}>
-                  <Link href={link.href} className="footer-link">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+        {!isMotion && (
+          <div className="flex gap-[69px]">
+            <div>
+              <p className="footer-heading mb-[17px]">Garden</p>
+              <ul className="flex flex-col gap-[17px]">
+                {GARDEN_LINKS.map((link) => (
+                  <li key={link.label}>
+                    <Link href={link.href} className="footer-link">
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-          <div>
-            <p className="footer-heading mb-[17px]">Say hi</p>
-            <ul className="flex flex-col gap-[17px]">
-              {SAY_HI_LINKS.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="footer-link"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <div>
+              <p className="footer-heading mb-[17px]">Say hi</p>
+              <ul className="flex flex-col gap-[17px]">
+                {SAY_HI_LINKS.map((link) => (
+                  <li key={link.label}>
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="footer-link"
+                    >
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </footer>
   );
